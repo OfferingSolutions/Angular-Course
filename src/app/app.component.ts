@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {TodoComponent} from "./containers/todo/todo.component";
 
 @Component({
@@ -7,6 +7,7 @@ import {TodoComponent} from "./containers/todo/todo.component";
         TodoComponent
     ],
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'
 })
 export class AppComponent {}

@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatInputModule} from "@angular/material/input";
@@ -24,6 +24,7 @@ import {Todo} from "../../models/todo.models";
         TodoListComponent
     ],
     templateUrl: './todo.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './todo.component.scss'
 })
 export class TodoComponent implements OnInit {
