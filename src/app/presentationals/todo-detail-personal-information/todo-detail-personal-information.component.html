@@ -1,20 +1,20 @@
-<form class="form" [formGroup]="form">
+<form class="form" [formRoot]="form">
   <mat-form-field>
     <mat-label>First Name</mat-label>
-    <input matInput formControlName="firstName" />
+    <input matInput [formField]="form.firstName" />
   </mat-form-field>
   <mat-form-field>
     <mat-label>Last Name</mat-label>
-    <input matInput formControlName="lastName" />
+    <input matInput [formField]="form.lastName" />
   </mat-form-field>
   <mat-form-field>
     <mat-label>Age</mat-label>
-    <input matInput formControlName="age" type="number" />
+    <input matInput [formField]="form.age" type="number" />
   </mat-form-field>
   <mat-form-field>
     <mat-label>Passport ID</mat-label>
-    <input matInput formControlName="passportId" />
-    @if (form.controls.passportId.errors?.['passportIdRequired']) {
+    <input matInput [formField]="form.passportId" />
+    @if (form.passportId().getError('passportIdRequired')) {
       <mat-error>Passport ID Required for adults.</mat-error>
     }
   </mat-form-field>

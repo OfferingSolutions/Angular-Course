@@ -1,13 +1,14 @@
-import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
-import {FormBuilder, FormControl, ReactiveFormsModule, Validators} from "@angular/forms";
+import {Component, signal, ChangeDetectionStrategy} from '@angular/core';
+import {form, FormField, FormRoot, required} from "@angular/forms/signals";
 import {MatError, MatFormField, MatLabel} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
-import {passportValidator} from "./passport.validator";
+import {PersonalInformation, passportValidator} from "./passport.validator";
 
 @Component({
     selector: 'app-todo-detail-personal-information',
     imports: [
-        ReactiveFormsModule,
+        FormField,
+        FormRoot,
         MatFormField,
         MatInput,
         MatLabel,
@@ -18,12 +19,17 @@ import {passportValidator} from "./passport.validator";
     styleUrl: './todo-detail-personal-information.component.scss'
 })
 export class TodoDetailPersonalInformationComponent {
-  private readonly fb = inject(FormBuilder);
+  readonly personalInformationModel = signal<PersonalInformation>({
+    firstName: '',
+    lastName: '',
+    age: 0,
+    passportId: ''
+  });
 
-  readonly form = this.fb.group({
-    firstName: new FormControl<string>('', [Validators.required]),
-    lastName: new FormControl<string>('', [Validators.required]),
-    age: new FormControl<number>(0, [Validators.required]),
-    passportId: new FormControl<string>('')
-  }, { validators: passportValidator })
+  readonly form = form(this.personalInformationModel, (path) => {
+    required(path.firstName);
+    required(path.lastName);
+    required(path.age);
+    passportValidator(path);
+  });
 }

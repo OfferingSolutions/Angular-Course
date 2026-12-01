@@ -1,28 +1,18 @@
-import {AbstractControl, ValidationErrors, ValidatorFn} from "@angular/forms";
+import {SchemaPathTree, validate} from "@angular/forms/signals";
 
-export const passportValidator: ValidatorFn = (
-  control: AbstractControl,
-): ValidationErrors | null => {
-  const age = control.get('age');
-  const passportId = control.get('passportId');
+export interface PersonalInformation {
+  firstName: string;
+  lastName: string;
+  age: number;
+  passportId: string;
+}
 
-  if (!age || !passportId) {
-    return null;
-  }
+export function passportValidator(path: SchemaPathTree<PersonalInformation>): void {
+  validate(path.passportId, (ctx) => {
+    const isAdult = ctx.valueOf(path.age) >= 18;
+    const hasPassportValue = Boolean(ctx.value());
+    const hasError = isAdult && !hasPassportValue;
 
-  const isAdult = age.value >= 18;
-  const hasPassportValue = Boolean(passportId.value);
-  const hasError = isAdult && !hasPassportValue;
-
-  if (hasError) {
-    const error = { passportIdRequired: true };
-
-    passportId.setErrors(error);
-
-    return error;
-  }
-
-  passportId.setErrors(null);
-
-  return null;
-};
+    return hasError ? {kind: 'passportIdRequired'} : undefined;
+  });
+}
