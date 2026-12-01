@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {RouterLink, RouterLinkActive, RouterOutlet} from "@angular/router";
 
 @Component({
@@ -9,6 +9,7 @@ import {RouterLink, RouterLinkActive, RouterOutlet} from "@angular/router";
         RouterLinkActive
     ],
     templateUrl: './shell.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './shell.component.scss'
 })
 export class ShellComponent {
