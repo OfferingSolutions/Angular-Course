@@ -1,4 +1,4 @@
-import {Component, effect, inject, input, output} from '@angular/core';
+import {Component, effect, inject, input, output, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Todo} from "../../models/todo.models";
 import {MatFormField, MatLabel} from "@angular/material/form-field";
@@ -15,6 +15,7 @@ import {MatButton} from "@angular/material/button";
         MatButton
     ],
     templateUrl: './todo-detail-form.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './todo-detail-form.component.scss'
 })
 export class TodoDetailFormComponent {
