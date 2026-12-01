@@ -1,9 +1,9 @@
-import {Component, output, ChangeDetectionStrategy} from '@angular/core';
+import {Component, output, signal, ChangeDetectionStrategy} from '@angular/core';
 import {MatFormField, MatLabel, MatSuffix} from "@angular/material/form-field";
 import {MatIcon} from "@angular/material/icon";
 import {MatIconButton} from "@angular/material/button";
 import {MatInput} from "@angular/material/input";
-import {FormControl, ReactiveFormsModule} from "@angular/forms";
+import {form, FormField, required} from "@angular/forms/signals";
 
 @Component({
     selector: 'app-todo-form',
@@ -14,7 +14,7 @@ import {FormControl, ReactiveFormsModule} from "@angular/forms";
         MatInput,
         MatLabel,
         MatSuffix,
-        ReactiveFormsModule
+        FormField
     ],
     templateUrl: './todo-form.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -24,14 +24,17 @@ export class TodoFormComponent {
 
   readonly addTodoClicked = output<string>();
 
-  readonly todoValueControl = new FormControl<string>('');
+  readonly todoModel = signal({value: ''});
+  readonly todoForm = form(this.todoModel, (path) => {
+    required(path.value);
+  });
 
   addTodo(): void {
-    if (!this.todoValueControl.value) {
+    if (this.todoForm().invalid()) {
       return;
     }
 
-    this.addTodoClicked.emit(this.todoValueControl.value);
-    this.todoValueControl.reset();
+    this.addTodoClicked.emit(this.todoModel().value);
+    this.todoForm().reset({value: ''});
   }
 }
