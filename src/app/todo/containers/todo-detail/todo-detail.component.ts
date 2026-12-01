@@ -15,9 +15,9 @@ export class TodoDetailComponent {
   readonly id = input.required<string>();
   readonly #todoService = inject(TodoService);
   readonly #todoResource = resource({
-    request: this.id,
-    loader: (param) =>
-      lastValueFrom(this.#todoService.get(param.request))
+    params: this.id,
+    loader: ({params}) =>
+      lastValueFrom(this.#todoService.get(params))
   });
 
   todo = computed(() => this.#todoResource.value() ?? null);

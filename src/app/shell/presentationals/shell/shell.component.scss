@@ -15,7 +15,7 @@
 
     .nav-item {
       cursor: pointer;
-      color: var(--mdc-text-button-label-text-color);
+      color: var(--mat-button-text-label-text-color);
 
       &.active, &:hover {
         text-decoration: underline;
