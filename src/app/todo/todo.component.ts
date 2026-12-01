@@ -1,4 +1,4 @@
-import {Component, computed, signal} from '@angular/core';
+import {Component, computed, signal, ChangeDetectionStrategy} from '@angular/core';
 import {Todo} from "../models/todo.models";
 import {FormControl, FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {MatFormFieldModule} from "@angular/material/form-field";
@@ -17,6 +17,7 @@ import {MatButtonModule} from "@angular/material/button";
         ReactiveFormsModule
     ],
     templateUrl: './todo.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './todo.component.scss'
 })
 export class TodoComponent {
