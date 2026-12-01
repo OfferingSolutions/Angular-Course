@@ -1,4 +1,4 @@
-import {Component, input, output} from '@angular/core';
+import {Component, input, output, ChangeDetectionStrategy} from '@angular/core';
 import {Todo} from "../../models/todo.models";
 import {MatButton} from "@angular/material/button";
 import {MatCheckbox} from "@angular/material/checkbox";
@@ -10,6 +10,7 @@ import {MatCheckbox} from "@angular/material/checkbox";
         MatCheckbox
     ],
     templateUrl: './todo-list.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './todo-list.component.scss'
 })
 export class TodoListComponent {
