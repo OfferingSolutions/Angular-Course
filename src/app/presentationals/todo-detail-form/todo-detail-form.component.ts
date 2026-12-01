@@ -1,5 +1,5 @@
-import {Component, effect, inject, input, output, ChangeDetectionStrategy} from '@angular/core';
-import {FormBuilder, ReactiveFormsModule, Validators} from "@angular/forms";
+import {Component, input, linkedSignal, output, ChangeDetectionStrategy} from '@angular/core';
+import {disabled, form, FormField, FormRoot, required} from "@angular/forms/signals";
 import {Todo} from "../../models/todo.models";
 import {MatFormField, MatLabel} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
@@ -11,7 +11,8 @@ import {MatButton} from "@angular/material/button";
         MatFormField,
         MatInput,
         MatLabel,
-        ReactiveFormsModule,
+        FormField,
+        FormRoot,
         MatButton
     ],
     templateUrl: './todo-detail-form.component.html',
@@ -19,40 +20,21 @@ import {MatButton} from "@angular/material/button";
     styleUrl: './todo-detail-form.component.scss'
 })
 export class TodoDetailFormComponent {
-  private readonly fb = inject(FormBuilder);
-
   readonly todo = input.required<Todo>();
 
   readonly saved = output<Todo>();
 
-  private readonly _setFormValues = effect(() => this.setFormValues(this.todo()));
-
-  readonly form = this.fb.group({
-    id: { value: '', disabled: true },
-    todoValue: ['', [Validators.required]]
+  readonly todoModel = linkedSignal(() => ({...this.todo()}));
+  readonly todoForm = form(this.todoModel, (path) => {
+    disabled(path.id);
+    required(path.value);
   });
 
   save(): void {
-    const value = this.form.controls.todoValue.value;
-
-    if (!value) {
+    if (this.todoForm().invalid()) {
       return;
     }
 
-    const updatedTodo: Todo = {
-      ...this.todo(),
-      value
-    }
-
-    this.saved.emit(updatedTodo);
-  }
-
-  private setFormValues(todo: Todo | undefined): void {
-    if (!todo) {
-      return;
-    }
-
-    this.form.controls.id.setValue(todo.id);
-    this.form.controls.todoValue.setValue(todo.value)
+    this.saved.emit(this.todoModel());
   }
 }
