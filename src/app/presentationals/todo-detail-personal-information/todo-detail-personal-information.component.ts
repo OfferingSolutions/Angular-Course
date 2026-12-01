@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormControl, ReactiveFormsModule, Validators} from "@angular/forms";
 import {MatError, MatFormField, MatLabel} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
@@ -14,6 +14,7 @@ import {passportValidator} from "./passport.validator";
         MatError
     ],
     templateUrl: './todo-detail-personal-information.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './todo-detail-personal-information.component.scss'
 })
 export class TodoDetailPersonalInformationComponent {

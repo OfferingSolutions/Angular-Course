@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, resource } from '@angular/core';
+import { Component, computed, inject, input, resource, ChangeDetectionStrategy } from '@angular/core';
 import { lastValueFrom } from "rxjs";
 import { TodoService } from "../../services/todo.service";
 import { TodoDetailFormComponent } from "../../presentationals/todo-detail-form/todo-detail-form.component";
@@ -12,6 +12,7 @@ import {
     selector: 'app-todo-detail',
     imports: [TodoDetailFormComponent, MatProgressSpinner, TodoDetailPersonalInformationComponent],
     templateUrl: './todo-detail.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './todo-detail.component.scss'
 })
 export class TodoDetailComponent {
