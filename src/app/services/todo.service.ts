@@ -3,7 +3,7 @@ import {HttpClient} from "@angular/common/http";
 import {Todo} from "../models/todo.models";
 import {Observable, take} from "rxjs";
 
-const BASE_URL = 'https://sampletodobackend.azurewebsites.net/api/v1';
+const BASE_URL = 'https://sample-todo-backend-byfnd3bfa7hfaygf.westus3-01.azurewebsites.net/api/v1';
 
 @Injectable({
   providedIn: 'root'
